@@ -268,10 +268,10 @@
         &copy; 2026 Zheng Fan. All rights reserved.
       </div>
       <div class="footer-email">
-        <span class="email-obfuscated" onclick="copyEmail(this)" data-user="zhengfan2015+web" data-domain="gmail.com" title="Click to copy email">
+        <button type="button" class="email-contact" onclick="contactEmail(this)" data-user="zhengfan2015+web" data-domain="gmail.com" title="Email for non-teaching inquiries">
           <i class="fas fa-envelope"></i>
-          <span class="email-text">zhengfan2015 <span class="email-sep">[at]</span> gmail <span class="email-sep">[dot]</span> com</span>
-        </span>
+          <span>Email</span>
+        </button>
       </div>
     </div>
   </footer>
@@ -282,17 +282,32 @@
     const todayTheme = dayNames[new Date().getDay()];
     document.body.classList.add('theme-' + todayTheme);
 
-    function copyEmail(el) {
+    function contactEmail(el) {
       const user = el.getAttribute('data-user');
       const domain = el.getAttribute('data-domain');
       if (!user || !domain) return;
-      const email = user + '@' + domain;
-      navigator.clipboard.writeText(email).then(() => {
-        const textSpan = el.querySelector('.email-text');
-        const orig = textSpan.innerHTML;
-        textSpan.textContent = 'Copied to clipboard!';
-        setTimeout(() => { textSpan.innerHTML = orig; }, 2000);
-      }).catch(() => {});
+      const existing = el.parentElement.querySelector('.email-notice');
+      if (existing) { existing.remove(); el.hidden = false; return; }
+      const notice = document.createElement('span');
+      notice.className = 'email-notice';
+      notice.setAttribute('role', 'status');
+      notice.innerHTML = 'Non-teaching email only. Students: use the LMS for course communication. <button type="button" class="email-copy">Copy address</button> <button type="button" aria-label="Dismiss email notice">×</button>';
+      notice.querySelector('.email-copy').addEventListener('click', async (event) => {
+        const feedback = document.createElement('span');
+        feedback.className = 'email-copy-feedback';
+        feedback.setAttribute('role', 'status');
+        try {
+          await navigator.clipboard.writeText(user + '@' + domain);
+          feedback.textContent = 'Email address copied.';
+        } catch {
+          feedback.textContent = 'Copy unavailable: ' + user + '@' + domain;
+        }
+        notice.querySelector('.email-copy-feedback')?.remove();
+        notice.querySelector('.email-copy').insertAdjacentElement('afterend', feedback);
+      });
+      notice.querySelector('[aria-label="Dismiss email notice"]').addEventListener('click', () => { notice.remove(); el.hidden = false; });
+      el.hidden = true;
+      el.insertAdjacentElement('afterend', notice);
     }
 
     function toggleAbstract(id, buttonEl) {

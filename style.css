@@ -957,7 +957,7 @@ a.term-badge:hover {
   color: var(--text-secondary);
 }
 
-.email-obfuscated {
+.email-contact {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -972,22 +972,50 @@ a.term-badge:hover {
   transition: var(--transition);
 }
 
-.email-obfuscated:hover {
+.email-contact:hover {
   background: var(--accent-light);
   color: var(--accent-primary);
   border-color: var(--accent-border);
 }
 
-.email-obfuscated i {
+.email-contact i {
   color: var(--accent-primary);
   font-size: 0.8rem;
 }
 
-.email-sep {
-  color: var(--text-muted);
-  font-size: 0.75rem;
+.email-notice {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  gap: 8px;
+  margin-left: 10px;
+  padding: 7px 10px;
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-md);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+
+.email-notice .email-copy {
+  color: var(--accent-primary);
   font-weight: 600;
-  padding: 0 1px;
+}
+
+.email-copy-feedback {
+  color: var(--accent-primary);
+  font-weight: 600;
+}
+
+.email-notice button {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
 }
 
 /* ==========================================================================
